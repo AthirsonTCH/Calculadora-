@@ -13,7 +13,14 @@ App Android (Kotlin + Jetpack Compose, Material 3), com tema claro/escuro autom�
   atualizado a cada tecla. Ex.: 275 com 30 un/cx → 9 caixas, 5 unidades.
 - As configurações das caixas ficam salvas no aparelho.
 
-## Como gerar o APK
+## Baixar o APK
+
+A versão mais recente fica sempre em **Releases**:
+https://github.com/AthirsonTCH/Calculadora-/releases/latest — abra pelo celular, toque em
+`CalcCaixas.apk` e instale. Cada alteração enviada para `main` gera uma nova versão automaticamente,
+e ela instala por cima da anterior.
+
+## Como gerar o APK manualmente
 
 **Opção 1 — Android Studio:** abra a pasta `CalculadoraCaixas`, aguarde o Gradle sincronizar e use
 *Run ▶* com o celular conectado, ou *Build → Build APK(s)*.

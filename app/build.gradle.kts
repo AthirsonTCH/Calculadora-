@@ -12,17 +12,28 @@ android {
         applicationId = "com.exemplo.calccaixas"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // Na compilação do GitHub, cada execução gera uma versão nova (permite atualizar por cima)
+        val run = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = run
+        versionName = "1.0.$run"
+    }
+
+    signingConfigs {
+        // Chave fixa guardada no repositório: todas as versões têm a mesma assinatura,
+        // então o Android aceita instalar uma por cima da outra.
+        create("release") {
+            storeFile = file("release.keystore")
+            storePassword = "calccaixas123"
+            keyAlias = "calccaixas"
+            keyPassword = "calccaixas123"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Assina com a chave de debug para gerar um APK instalável sem configuração extra.
-            // Para publicar na Play Store, troque por sua própria chave.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

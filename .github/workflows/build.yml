@@ -1,8 +1,12 @@
-name: Build APK
+name: Build e Release APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -15,10 +19,14 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
-      - run: ./gradlew testDebugUnitTest assembleDebug assembleRelease
-      - uses: actions/upload-artifact@v4
+      - run: ./gradlew testReleaseUnitTest assembleRelease
+      - run: cp app/build/outputs/apk/release/app-release.apk CalcCaixas.apk
+      - uses: softprops/action-gh-release@v2
         with:
-          name: CalcCaixas-apk
-          path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/release/*.apk
+          tag_name: v1.0.${{ github.run_number }}
+          name: Calc Caixas 1.0.${{ github.run_number }}
+          body: |
+            Baixe o **CalcCaixas.apk** abaixo pelo celular e toque nele para instalar.
+            Alterações: ${{ github.event.head_commit.message }}
+          make_latest: true
+          files: CalcCaixas.apk
