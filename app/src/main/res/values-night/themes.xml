@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.CalcCaixas" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF111217</item>
+    </style>
+</resources>
