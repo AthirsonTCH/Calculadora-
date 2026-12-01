@@ -19,14 +19,24 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
+
+      - name: Definir versão
+        run: |
+          BASE=$(grep '^appVersion=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "VERSION=$BASE.${{ github.run_number }}" >> $GITHUB_ENV
+
       - run: ./gradlew testReleaseUnitTest assembleRelease
-      - run: cp app/build/outputs/apk/release/app-release.apk CalcCaixas.apk
+      - run: cp app/build/outputs/apk/release/app-release.apk CalcCaixas-v${{ env.VERSION }}.apk
+
+      # Cada compilação cria uma release nova; as antigas são mantidas com seus APKs.
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Calc Caixas 1.0.${{ github.run_number }}
+          tag_name: v${{ env.VERSION }}
+          name: Calc Caixas v${{ env.VERSION }}
           body: |
-            Baixe o **CalcCaixas.apk** abaixo pelo celular e toque nele para instalar.
-            Alterações: ${{ github.event.head_commit.message }}
+            ### Alterações
+            ${{ github.event.head_commit.message }}
+
+            Baixe o APK abaixo pelo celular e toque nele para instalar (atualiza por cima da versão anterior).
           make_latest: true
-          files: CalcCaixas.apk
+          files: CalcCaixas-v${{ env.VERSION }}.apk

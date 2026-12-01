@@ -15,7 +15,7 @@ android {
         // Na compilação do GitHub, cada execução gera uma versão nova (permite atualizar por cima)
         val run = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionCode = run
-        versionName = "1.0.$run"
+        versionName = "${project.property("appVersion")}.$run"
     }
 
     signingConfigs {

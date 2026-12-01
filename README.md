@@ -17,8 +17,12 @@ App Android (Kotlin + Jetpack Compose, Material 3), com tema claro/escuro autom�
 
 A versão mais recente fica sempre em **Releases**:
 https://github.com/AthirsonTCH/Calculadora-/releases/latest — abra pelo celular, toque em
-`CalcCaixas.apk` e instale. Cada alteração enviada para `main` gera uma nova versão automaticamente,
-e ela instala por cima da anterior.
+`CalcCaixas-vX.Y.Z.apk` e instale. Cada alteração enviada para `main` gera uma nova versão automaticamente,
+que instala por cima da anterior. Todas as versões antigas continuam em
+https://github.com/AthirsonTCH/Calculadora-/releases
+
+**Versionamento:** a versão principal fica em `gradle.properties` (`appVersion=1.0`). Para uma melhoria
+grande, mude para `1.1` ou `2.0`; o último número é a contagem de compilações e sobe sozinho.
 
 ## Como gerar o APK manualmente
 
